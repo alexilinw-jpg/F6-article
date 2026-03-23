@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Что такое Cyber TI и зачем это вашему бизнесу — F6</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --black: #0a0a0f;
+    --dark: #111118;
+    --card-bg: #16161f;
+    --border: #2a2a38;
+    --accent: #e8ff47;
+    --accent2: #5b5fff;
+    --text: #e8e8f0;
+    --muted: #7878a0;
+    --danger: #ff4747;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent); }
+  .header-nav { display: flex; gap: 32px; align-items: center; }
+  .header-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .header-nav a:hover { color: var(--text); }
+  .btn-demo {
+    background: var(--accent);
+    color: var(--black);
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .btn-demo:hover { opacity: 0.85; color: var(--black); }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    padding: 20px 48px;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .breadcrumb a { color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb span { margin: 0 8px; }
+
+  /* HERO */
+  .article-hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 48px 60px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 80px;
+    align-items: start;
+  }
+  .article-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(91,95,255,0.15);
+    border: 1px solid rgba(91,95,255,0.3);
+    color: #8888ff;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+  }
+  .article-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #8888ff;
+    animation: blink 2s infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .article-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--white);
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+  }
+  .article-title .highlight {
+    color: var(--accent);
+    position: relative;
+  }
+  .article-subtitle {
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 540px;
+  }
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .meta-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), #9b5fff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .author-info { font-size: 13px; }
+  .author-name { color: var(--text); font-weight: 500; }
+  .author-role { color: var(--muted); }
+  .meta-divider { width: 1px; height: 32px; background: var(--border); }
+  .meta-item { font-size: 13px; color: var(--muted); }
+  .meta-item strong { color: var(--text); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+
+  /* RIGHT SIDEBAR IN HERO */
+  .hero-sidebar {}
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .stat-card.danger { border-color: rgba(255,71,71,0.3); background: rgba(255,71,71,0.05); }
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-card.danger .stat-number { color: var(--danger); }
+  .stat-label { font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .stat-source { font-size: 11px; color: #555570; margin-top: 8px; }
+
+  /* PROGRESS INDICATOR */
+  .reading-progress {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--accent);
+    z-index: 99;
+    transition: width 0.1s;
+  }
+
+  /* TOC */
+  .toc-wrapper {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    padding: 0 48px;
+  }
+  .toc-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .toc-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 8px 0;
+  }
+  .toc-list { list-style: none; }
+  .toc-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .toc-list li:last-child { border-bottom: none; }
+  .toc-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    min-width: 20px;
+  }
+  .toc-list a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .toc-list a:hover { color: var(--accent); }
+
+  /* ARTICLE BODY */
+  .article-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 80px;
+    align-items: start;
+  }
+  .article-body {}
+  
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+  }
+  
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+    scroll-margin-top: 90px;
+  }
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 16px;
+    margin-top: 32px;
+  }
+  p {
+    color: #b8b8d0;
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .article-section { margin-bottom: 64px; }
+
+  /* INFOBOX */
+  .infobox {
+    background: rgba(232,255,71,0.06);
+    border: 1px solid rgba(232,255,71,0.2);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 28px 0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .infobox-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .infobox p { margin: 0; color: var(--text); font-size: 15px; }
+  .infobox strong { color: var(--accent); }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .compare-table th {
+    background: rgba(91,95,255,0.15);
+    padding: 14px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    color: #9898ff;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table th:first-child { color: var(--muted); }
+  .compare-table td {
+    padding: 14px 20px;
+    font-size: 14px;
+    color: #b8b8d0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child {
+    font-weight: 600;
+    color: var(--text);
+    width: 160px;
+  }
+  .compare-table td.good { color: #66ffaa; }
+  .compare-table td.bad { color: #ff8888; }
+
+  /* TIMELINE / STEPS */
+  .steps-list { margin: 28px 0; }
+  .step {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .step::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 44px;
+    width: 2px;
+    height: calc(100% + 4px);
+    background: linear-gradient(to bottom, var(--border), transparent);
+  }
+  .step:last-child::after { display: none; }
+  .step-num {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    z-index: 1;
+  }
+  .step-content h3 { margin-top: 8px; font-size: 17px; margin-bottom: 8px; }
+  .step-content p { margin: 0; font-size: 14px; }
+
+  /* HIGHLIGHT QUOTE */
+  .pull-quote {
+    margin: 40px 0;
+    padding: 32px 36px;
+    background: linear-gradient(135deg, rgba(232,255,71,0.08), rgba(91,95,255,0.08));
+    border-radius: 16px;
+    border: 1px solid rgba(232,255,71,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .pull-quote::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 120px;
+    color: rgba(232,255,71,0.08);
+    line-height: 1;
+    font-weight: 800;
+  }
+  .pull-quote p {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+    margin: 0;
+    position: relative;
+  }
+  .pull-quote cite {
+    display: block;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: normal;
+    position: relative;
+  }
+
+  /* VISUAL DIAGRAM */
+  .diagram-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .diagram-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .ti-diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .ti-node {
+    background: rgba(232,255,71,0.08);
+    border: 1px solid rgba(232,255,71,0.25);
+    border-radius: 8px;
+    padding: 16px 20px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .ti-node.blue {
+    background: rgba(91,95,255,0.1);
+    border-color: rgba(91,95,255,0.25);
+  }
+  .ti-node.red {
+    background: rgba(255,71,71,0.08);
+    border-color: rgba(255,71,71,0.2);
+  }
+  .ti-node-icon { font-size: 24px; margin-bottom: 8px; }
+  .ti-node-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .ti-node-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .ti-arrow {
+    font-size: 20px;
+    color: var(--muted);
+    margin: 0 8px;
+    flex-shrink: 0;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; margin: 20px 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 15px;
+    color: #b8b8d0;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(102,255,170,0.15);
+    border: 1px solid rgba(102,255,170,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  /* CTA BLOCK */
+  .cta-block {
+    background: linear-gradient(135deg, #1a1a28, #13132a);
+    border: 1px solid rgba(91,95,255,0.3);
+    border-radius: 20px;
+    padding: 48px;
+    margin: 60px 0 0;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(91,95,255,0.15), transparent);
+    border-radius: 50%;
+  }
+  .cta-block::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(232,255,71,0.08), transparent);
+    border-radius: 50%;
+  }
+  .cta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,255,71,0.1);
+    border: 1px solid rgba(232,255,71,0.25);
+    color: var(--accent);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-block h2 {
+    font-size: 36px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 16px;
+  }
+  .cta-block p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,255,71,0.3); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-secondary:hover { border-color: var(--text); }
+  .cta-trust {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+  .cta-trust span { color: #66ffaa; font-weight: 600; }
+
+  /* STICKY SIDEBAR */
+  .sticky-sidebar { position: sticky; top: 84px; }
+  .sidebar-widget {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .widget-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .sidebar-link {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+  .sidebar-link:last-child { border-bottom: none; }
+  .sidebar-link:hover { color: var(--accent); }
+  .sidebar-link .date { font-size: 11px; color: var(--muted); display: block; margin-top: 3px; }
+
+  .mini-cta {
+    background: linear-gradient(135deg, rgba(91,95,255,0.15), rgba(232,255,71,0.08));
+    border: 1px solid rgba(91,95,255,0.25);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .mini-cta p {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .mini-cta .btn-primary { width: 100%; text-align: center; font-size: 13px; padding: 12px 16px; }
+
+  /* SHARE */
+  .share-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .share-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .share-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: all 0.2s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .share-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* TAG LABEL */
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+  .tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  /* ANNOTATION LABELS (for the redesign guide) */
+  .redesign-note {
+    background: rgba(232,255,71,0.08);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    margin: -8px 0 16px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    border-radius: 0 6px 6px 0;
+  }
+  .redesign-note strong { color: var(--accent); }
+
+  /* FOOTER CTA */
+  .footer { background: var(--dark); border-top: 1px solid var(--border); padding: 40px 48px; margin-top: 80px; }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--white); }
+  .footer-logo span { color: var(--accent); }
+  .footer-tagline { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="progress"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">F<span>6</span></div>
+  <nav class="header-nav">
+    <a href="#">Продукты</a>
+    <a href="#">Решения</a>
+    <a href="#">Блог</a>
+    <a href="#">Компания</a>
+    <a href="#cta" class="btn-demo">Попробовать бесплатно</a>
+  </nav>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="#">Главная</a><span>→</span>
+  <a href="#">Блог</a><span>→</span>
+  <span>Что такое Cyber TI</span>
+</div>
+
+<!-- HERO -->
+<div class="article-hero">
+  <div>
+    <div class="article-tag">Threat Intelligence</div>
+    <div class="redesign-note">✦ Изменение: чёткий тег категории помогает SEO и навигации по блогу</div>
+    
+    <h1 class="article-title">
+      Кибератака уже готовится.<br>
+      <span class="highlight">Знаете об этом?</span>
+    </h1>
+    <div class="redesign-note">✦ Изменение: заголовок стал проблемно-ориентированным — говорит с болью клиента, а не с технологией</div>
+    
+    <p class="article-subtitle">
+      Что такое Cyber Threat Intelligence, чем TI отличается от антивируса и фидов — и почему без этого ваш SOC работает вслепую.
+    </p>
+
+    <div class="article-meta">
+      <div class="meta-author">
+        <div class="author-avatar">АК</div>
+        <div class="author-info">
+          <div class="author-name">Алексей Кузнецов</div>
+          <div class="author-role">Аналитик TI, F6</div>
+        </div>
+      </div>
+      <div class="meta-divider"></div>
+      <div class="meta-item"><strong>Читать</strong>8 минут</div>
+      <div class="meta-divider"></div>
+      <div class="meta-item"><strong>Обновлено</strong>март 2026</div>
+    </div>
+  </div>
+
+  <!-- RIGHT STATS -->
+  <div class="hero-sidebar">
+    <div class="redesign-note">✦ Добавлено: цифры в хиро — создают срочность и доверие до первого абзаца</div>
+    <div class="stat-card danger">
+      <div class="stat-number">+15%</div>
+      <div class="stat-label">рост атак программ-вымогателей в 2025 году</div>
+      <div class="stat-source">Данные F6, декабрь 2025</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">80 дней</div>
+      <div class="stat-label">среднее время восстановления после кибератаки</div>
+      <div class="stat-source">F6 Threat Intelligence</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">27</div>
+      <div class="stat-label">проправительственных APT-группировок, атакующих Россию и СНГ</div>
+      <div class="stat-source">Аналитика F6, 2025</div>
+    </div>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc-wrapper">
+  <div class="redesign-note">✦ Добавлено: оглавление — повышает время на странице, улучшает UX и SEO</div>
+  <div class="toc-box">
+    <div class="toc-label">Содержание</div>
+    <ul class="toc-list">
+      <li><span class="toc-num">01</span><a href="#what-is-ti">Что такое Threat Intelligence и зачем он нужен</a></li>
+      <li><span class="toc-num">02</span><a href="#ti-vs-tip">TI vs TIP: в чём принципиальная разница</a></li>
+      <li><span class="toc-num">03</span><a href="#how-it-works">Как работает цикл киберразведки</a></li>
+      <li><span class="toc-num">04</span><a href="#who-needs">Кому нужен TI: чек-лист для вашей компании</a></li>
+      <li><span class="toc-num">05</span><a href="#f6-ti">F6 Threat Intelligence: что мы предлагаем</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ARTICLE BODY -->
+<div class="article-layout">
+  <div class="article-body">
+
+    <!-- SECTION 1 -->
+    <div class="article-section" id="what-is-ti">
+      <div class="section-label">01 / Основы</div>
+      <div class="redesign-note">✦ Добавлено: секционные лейблы дают структуру и помогают ориентироваться</div>
+      <h2>Что такое Threat Intelligence и зачем он нужен</h2>
+      
+      <p>Представьте: ваша охрана охраняет офис, но не знает, кто и зачем планирует ограбление. Угроза уже существует — просто вы о ней не знаете. Примерно так работает кибербезопасность без TI.</p>
+      
+      <p><strong style="color:var(--white)">Threat Intelligence (TI, или киберразведка)</strong> — это проактивный сбор и анализ данных о реальных злоумышленниках: кто они, как действуют, какие уязвимости используют и когда планируют следующую атаку. В отличие от антивируса, который реагирует на угрозу после её появления, TI позволяет предупредить атаку до её начала.</p>
+
+      <div class="infobox">
+        <div class="infobox-icon">💡</div>
+        <p><strong>Ключевое отличие от традиционной защиты:</strong> антивирус знает, что произошло. TI знает, что произойдёт.</p>
+      </div>
+
+      <p>В основе TI — собственная база данных, собранная командой аналитиков из открытых и закрытых источников: даркнета, хакерских форумов, телеграм-каналов, honeypot-ловушек и данных реальных инцидентов. Это не просто «список плохих IP» — это контекст, атрибуция и прогнозы.</p>
+
+      <div class="pull-quote">
+        <p>Минута простоя обходится компании в 800 000 рублей. TI — это не расходы на безопасность, это страховка ваших доходов.</p>
+        <cite>— Данные F6 Threat Intelligence</cite>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="article-section" id="ti-vs-tip">
+      <div class="section-label">02 / Сравнение</div>
+      <h2>TI vs TIP: в чём принципиальная разница</h2>
+      
+      <p>Многие компании уверены, что у них есть TI, — но на практике используют TIP (Threat Intelligence Platform), подключённую к чужим фидам. Это принципиально разные вещи.</p>
+
+      <div class="redesign-note">✦ Добавлено: сравнительная таблица вместо сплошного текста — гораздо легче усваивается</div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Критерий</th>
+            <th>Threat Intelligence (TI)</th>
+            <th>TI Platform (TIP)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Источник данных</td>
+            <td class="good">Собственная база, уникальные данные</td>
+            <td class="bad">Сторонние фиды, покупные данные</td>
+          </tr>
+          <tr>
+            <td>Аналитика</td>
+            <td class="good">Контекст, атрибуция, прогноз</td>
+            <td class="bad">Только обработка готовых данных</td>
+          </tr>
+          <tr>
+            <td>Автоматизация</td>
+            <td>Требует ручной интеграции</td>
+            <td class="good">Автоматически применяет данные</td>
+          </tr>
+          <tr>
+            <td>Охват угроз</td>
+            <td class="good">Включая угрозы вне периметра</td>
+            <td class="bad">Только внутри инфраструктуры</td>
+          </tr>
+          <tr>
+            <td>Уникальность</td>
+            <td class="good">Эксклюзивные данные о ваших атакующих</td>
+            <td class="bad">Те же данные, что у всех</td>
+          </tr>
+          <tr>
+            <td>С чего начать</td>
+            <td class="good">Начните здесь — база проактивной защиты</td>
+            <td>Усиливает TI, не заменяет его</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="infobox">
+        <div class="infobox-icon">⚠️</div>
+        <p><strong>Важно:</strong> TIP без TI — это автоматизация вслепую. Вы быстро применяете данные, которые другие злоумышленники уже обошли.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="article-section" id="how-it-works">
+      <div class="section-label">03 / Как это работает</div>
+      <h2>Как работает цикл киберразведки</h2>
+
+      <div class="redesign-note">✦ Добавлено: визуальный цикл вместо перечня — объясняет процесс наглядно</div>
+      <div class="diagram-box">
+        <div class="diagram-title">Схема работы F6 Threat Intelligence</div>
+        <div class="ti-diagram">
+          <div class="ti-node">
+            <div class="ti-node-icon">🕵️</div>
+            <div class="ti-node-label">Сбор</div>
+            <div class="ti-node-sub">Открытые и закрытые источники, даркнет</div>
+          </div>
+          <div class="ti-arrow">→</div>
+          <div class="ti-node blue">
+            <div class="ti-node-icon">🧠</div>
+            <div class="ti-node-label">Анализ</div>
+            <div class="ti-node-sub">Атрибуция, контекст, корреляции</div>
+          </div>
+          <div class="ti-arrow">→</div>
+          <div class="ti-node">
+            <div class="ti-node-icon">📊</div>
+            <div class="ti-node-label">Интеграция</div>
+            <div class="ti-node-sub">SIEM, SOAR, TIP — любые системы</div>
+          </div>
+          <div class="ti-arrow">→</div>
+          <div class="ti-node blue">
+            <div class="ti-node-icon">🛡️</div>
+            <div class="ti-node-label">Защита</div>
+            <div class="ti-node-sub">Блокировка до атаки</div>
+          </div>
+        </div>
+      </div>
+
+      <p>Процесс начинается задолго до того, как злоумышленник появится у вашего периметра. Аналитики F6 ведут непрерывный мониторинг нелегальных площадок, отслеживают активность хакерских группировок и собирают уникальные данные — которых нет ни в одном публичном фиде.</p>
+
+      <div class="steps-list">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>Стратегический уровень</h3>
+            <p>Кто атакует вашу отрасль, какие мотивы и цели у группировок, которые охотятся за компаниями вашего профиля. Это данные для CISO и совета директоров.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Тактический уровень</h3>
+            <p>TTP — тактики, техники и процедуры конкретных группировок по матрице MITRE ATT&CK. Данные для SOC и команд реагирования.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>Оперативный уровень</h3>
+            <p>Конкретные IoC: IP-адреса, хэши, домены. Применяются автоматически в системах защиты для блокировки угроз в реальном времени.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="article-section" id="who-needs">
+      <div class="section-label">04 / Для кого</div>
+      <h2>Кому нужен TI: чек-лист для вашей компании</h2>
+      
+      <p>TI нужен не всем — но если хотя бы 3 пункта из этого списка про вас, стоит серьёзно задуматься.</p>
+
+      <div class="redesign-note">✦ Добавлено: интерактивный чек-лист квалифицирует читателя и создаёт вовлечённость</div>
+      <ul class="checklist">
+        <li>
+          <div class="check-icon">✓</div>
+          Ваша компания работает в банковском, телеком, FMCG или промышленном секторе
+        </li>
+        <li>
+          <div class="check-icon">✓</div>
+          У вас есть SOC или команда мониторинга инцидентов
+        </li>
+        <li>
+          <div class="check-icon">✓</div>
+          Вы уже пережили инцидент или знаете, что вашу отрасль атакуют
+        </li>
+        <li>
+          <div class="check-icon">✓</div>
+          Ваши данные или данные клиентов составляют коммерческую ценность
+        </li>
+        <li>
+          <div class="check-icon">✓</div>
+          Простой систем на несколько часов — это катастрофа для бизнеса
+        </li>
+        <li>
+          <div class="check-icon">✓</div>
+          Вы не знаете, какие группировки сейчас охотятся на компании вашего размера и сектора
+        </li>
+      </ul>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="article-section" id="f6-ti">
+      <div class="section-label">05 / Решение F6</div>
+      <h2>F6 Threat Intelligence: что мы предлагаем</h2>
+      
+      <p>За более чем 20 лет работы с киберинцидентами мы собрали крупнейшую в России базу данных о киберугрозах — из открытых и закрытых источников, включая даркнет и закрытые хакерские форумы.</p>
+
+      <ul class="checklist">
+        <li>
+          <div class="check-icon">→</div>
+          Актуальная картина атакующего ландшафта: кто, как и зачем атакует вашу отрасль
+        </li>
+        <li>
+          <div class="check-icon">→</div>
+          Граф-анализ: связи между злоумышленниками, их инструментами и инфраструктурой
+        </li>
+        <li>
+          <div class="check-icon">→</div>
+          Интеграция в любые SIEM, SOAR, TIP без дополнительных усилий
+        </li>
+        <li>
+          <div class="check-icon">→</div>
+          Только релевантные вашей компании угрозы — без информационного шума
+        </li>
+        <li>
+          <div class="check-icon">→</div>
+          Поддержка экспертов F6 при подключении и в ходе работы
+        </li>
+      </ul>
+    </div>
+
+    <!-- CTA BLOCK -->
+    <div class="cta-block" id="cta">
+      <div class="redesign-note" style="text-align:left">✦ Переработано: CTA с конкретным оффером (30 дней бесплатно) и снятием возражений</div>
+      <div class="cta-badge">🎯 Специальное предложение</div>
+      <h2>Проверьте, знает ли кто-то об атаке на вас прямо сейчас</h2>
+      <p>Запросите 30 дней бесплатного доступа к F6 Threat Intelligence. Никакого кода — только API-ключ и поддержка наших аналитиков.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn-primary">Попробовать бесплатно — 30 дней</a>
+        <a href="#" class="btn-secondary">Поговорить с аналитиком</a>
+      </div>
+      <div class="cta-trust">
+        <span>Без обязательств.</span> Подходит для любой SIEM/SOAR/TIP. Данные в вашей инфраструктуре.
+      </div>
+    </div>
+
+    <!-- SHARE -->
+    <div class="share-row">
+      <span class="share-label">Поделиться:</span>
+      <button class="share-btn">🔗 Скопировать ссылку</button>
+      <button class="share-btn">📨 Telegram</button>
+      <button class="share-btn">💼 LinkedIn</button>
+    </div>
+    <div class="tags">
+      <span class="tag">Threat Intelligence</span>
+      <span class="tag">Кибербезопасность</span>
+      <span class="tag">SOC</span>
+      <span class="tag">APT</span>
+      <span class="tag">Киберразведка</span>
+    </div>
+  </div>
+
+  <!-- STICKY SIDEBAR -->
+  <div class="sticky-sidebar">
+    <div class="mini-cta">
+      <p>Хотите узнать, что знают хакеры о вашей компании?</p>
+      <a href="#cta" class="btn-primary">Бесплатный доступ →</a>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">Читайте также</div>
+      <a href="#" class="sidebar-link">
+        TI vs TIP: что выбрать для вашей компании
+        <span class="date">Сентябрь 2025</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        Угрозы 2025: главные тренды вымогателей и фишинга
+        <span class="date">Декабрь 2025</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        Как Shadow/Twelve манипулирует жертвами атак
+        <span class="date">Апрель 2025</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        27 APT-группировок против России: аналитика F6
+        <span class="date">Февраль 2026</span>
+      </a>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">Продукты F6</div>
+      <a href="#" class="sidebar-link">Threat Intelligence</a>
+      <a href="#" class="sidebar-link">Attack Surface Management</a>
+      <a href="#" class="sidebar-link">Digital Risk Protection</a>
+      <a href="#" class="sidebar-link">Fraud Protection</a>
+      <a href="#" class="sidebar-link">Managed XDR</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">F<span>6</span></div>
+      <div class="footer-tagline">Борьба с киберпреступностью с 2003 года</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Пользовательское соглашение</a>
+      <a href="#">Контакты</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reading progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progress').style.width = progress + '%';
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
